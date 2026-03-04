@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#000000,#330000);
+color:white;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:#111;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+gap:20px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+transition:0.3s;
+}
+
+nav a:hover{
+color:red;
+}
+
+.hero{
+text-align:center;
+padding:80px 20px;
+background:linear-gradient(90deg,#990000,#ff0000);
+}
+
+section{
+padding:50px 20px;
+text-align:center;
+}
+
+.cards{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.card{
+background:#1a1a1a;
+padding:20px;
+border-radius:12px;
+width:200px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 20px red;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+width:80%;
+}
+
+th, td{
+border:1px solid #444;
+padding:10px;
+}
+
+.stats-box{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.stats-box div{
+background:#1a1a1a;
+padding:20px;
+border-radius:10px;
+width:150px;
+}
+
+button{
+background:red;
+color:white;
+border:none;
+padding:8px 15px;
+margin:5px;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+opacity:0.8;
+}
+
+footer{
+background:#111;
+padding:15px;
+}
+
+@media(max-width:768px){
+nav ul{
+flex-direction:column;
+}
+.cards{
+flex-direction:column;
+align-items:center;
+}
+.stats-box{
+flex-direction:column;
+}
+}
+    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RCB Fan Hub</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <h2>RCB Fan Hub</h2>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#players">Players</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#stats">Stats</a></li>
+            <li><a href="#poll">Fan Poll</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <h1>Royal Challengers Bangalore</h1>
+    <p>Play Bold 🔥</p>
+</section>
+
+<section id="players">
+    <h2>Star Players</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://via.placeholder.com/200">
+            <h3>Virat Kohli</h3>
+            <p>Batsman</p>
+        </div>
+        <div class="card">
+            <img src="https://via.placeholder.com/200">
+            <h3>Faf du Plessis</h3>
+            <p>Captain</p>
+        </div>
+        <div class="card">
+            <img src="https://via.placeholder.com/200">
+            <h3>Glenn Maxwell</h3>
+            <p>All Rounder</p>
+        </div>
+    </div>
+</section>
+
+<section id="schedule">
+    <h2>Match Schedule</h2>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Opponent</th>
+            <th>Venue</th>
+        </tr>
+        <tr>
+            <td>12 Apr</td>
+            <td>MI</td>
+            <td>Chinnaswamy</td>
+        </tr>
+        <tr>
+            <td>18 Apr</td>
+            <td>CSK</td>
+            <td>Chennai</td>
+        </tr>
+    </table>
+</section>
+
+<section id="stats">
+    <h2>Team Stats</h2>
+    <div class="stats-box">
+        <div>
+            <h3>Matches</h3>
+            <p>14</p>
+        </div>
+        <div>
+            <h3>Wins</h3>
+            <p>9</p>
+        </div>
+        <div>
+            <h3>Losses</h3>
+            <p>5</p>
+        </div>
+    </div>
+</section>
+
+<section id="poll">
+    <h2>Fan Poll</h2>
+    <p>Who will score the most runs this season?</p>
+    <button onclick="vote('Kohli')">Virat Kohli</button>
+    <button onclick="vote('Faf')">Faf du Plessis</button>
+    <button onclick="vote('Maxwell')">Glenn Maxwell</button>
+    <p id="result"></p>
+</section>
+
+<footer>
+    <p>© 2026 RCB Fan Hub | Made with ❤️</p>
+</footer>
+
+<script src="script.js">
+    let votes = {
+Kohli:0,
+Faf:0,
+Maxwell:0
+};
+
+function vote(player){
+votes[player]++;
+document.getElementById("result").innerText =
+`Votes - Kohli: ${votes.Kohli} | Faf: ${votes.Faf} | Maxwell: ${votes.Maxwell}`;
+}
+</script>
+</body>
+</html>
